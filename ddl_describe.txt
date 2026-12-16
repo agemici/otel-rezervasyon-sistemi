@@ -1,0 +1,28 @@
+DESCRIBE musteriler
++--------------+--------------+------+-----+-----------+----------------+
+| Field        | Type         | Null | Key | Default   | Extra          |
++--------------+--------------+------+-----+-----------+----------------+
+| musteri_id   | int(11)      | NO   | PRI | NULL      | auto_increment |
+| isim         | varchar(50)  | NO   |     | NULL      |                |
+| soyisim      | varchar(50)  | NO   |     | NULL      |                |
+| Tc_kimlik    | bigint(20)   | NO   | UNI | NULL      |                |
+| email        | varchar(150) | YES  |     | NULL      |                |
+| telefon_no   | varchar(15)  | YES  |     | NULL      |                |
+| ulke         | varchar(50)  | YES  |     | NULL      |                |
+| il           | varchar(50)  | YES  |     | NULL      |                |
+| ilce         | varchar(50)  | YES  |     | NULL      |                |
+| mahalle      | varchar(50)  | YES  |     | NULL      |                |
+| kayit_tarihi | date         | YES  |     | curdate() |                |
++--------------+--------------+------+-----+-----------+----------------+
+DESCRIBE rezervasyonlar
++------------------+-------------+------+-----+---------+----------------+
+| Field            | Type        | Null | Key | Default | Extra          |
++------------------+-------------+------+-----+---------+----------------+
+| RezervasyonID    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| MusteriID        | int(11)     | NO   | MUL | NULL    |                |
+| OdaID            | int(11)     | NO   | MUL | NULL    |                |
+| GirisTarihi      | date        | NO   |     | NULL    |                |
+| CikisTarihi      | date        | NO   |     | NULL    |                |
+| RezervasyonDurum | varchar(50) | NO   |     | Aktif   |                |
+| OdemeDurumu      | tinyint(4)  | NO   |     | 0       |                |
++------------------+-------------+------+-----+---------+----------------+

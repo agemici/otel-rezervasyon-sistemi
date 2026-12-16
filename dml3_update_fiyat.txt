@@ -1,0 +1,15 @@
+SELECT OdaTipiID, OdatipiAdi, OdatipiFiyat FROM odatipi WHERE OdatipiAdi = 'Suit'
++-----------+------------+--------------+
+| OdaTipiID | OdatipiAdi | OdatipiFiyat |
++-----------+------------+--------------+
+|         3 | Suit       |         3000 |
++-----------+------------+--------------+
+UPDATE odatipi SET OdatipiFiyat = OdatipiFiyat * 1.10 WHERE OdatipiAdi = 'Suit'
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+SELECT OdaTipiID, OdatipiAdi, OdatipiFiyat FROM odatipi WHERE OdatipiAdi = 'Suit'
++-----------+------------+--------------+
+| OdaTipiID | OdatipiAdi | OdatipiFiyat |
++-----------+------------+--------------+
+|         3 | Suit       |         3300 |
++-----------+------------+--------------+

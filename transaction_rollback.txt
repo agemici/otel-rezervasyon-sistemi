@@ -1,0 +1,26 @@
+SELECT COUNT(*) AS feedback_sayisi FROM feedback
++-----------------+
+| feedback_sayisi |
++-----------------+
+|               4 |
++-----------------+
+START TRANSACTION
+Query OK, 0 rows affected
+INSERT INTO feedback (MusteriID, yorum, puan) VALUES (5, 'Geri alınacak kayıt', 5)
+Query OK, 1 row affected
+SELECT COUNT(*) AS transaction_icinde FROM feedback
++--------------------+
+| transaction_icinde |
++--------------------+
+|                  5 |
++--------------------+
+CALL sp_rezervasyon_olustur(5, 1, '2026-12-01', '2026-12-02', @id)
+ERROR 1644 (45000): Seçilen oda bu tarih aralığında dolu.
+ROLLBACK
+Query OK, 0 rows affected
+SELECT COUNT(*) AS rollback_sonrasi FROM feedback
++------------------+
+| rollback_sonrasi |
++------------------+
+|                4 |
++------------------+

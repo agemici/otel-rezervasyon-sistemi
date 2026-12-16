@@ -1,0 +1,20 @@
+CALL sp_rezervasyon_olustur(6, 6, '2027-01-10', '2027-01-12', @yeni)
+Query OK, 1 row affected
+SELECT @yeni AS yeni_rezervasyon_id
++---------------------+
+| yeni_rezervasyon_id |
++---------------------+
+|                  12 |
++---------------------+
+CALL sp_rezervasyon_olustur(5, 6, '2027-01-11', '2027-01-13', @yeni2)
+ERROR 1644 (45000): Seçilen oda bu tarih aralığında dolu.
+CALL sp_odeme_ekle(@yeni, 7000, 'Kart')
+ERROR 1644 (45000): Ödeme tutarı geçersiz veya kalan borcu aşıyor.
+CALL sp_odeme_ekle(@yeni, 6000, 'Kart')
+Query OK, 3 rows affected
+SELECT RezervasyonID, toplam_tutar, odenen, kalan, OdemeDurumu FROM vw_rezervasyon_ozet WHERE RezervasyonID = @yeni
++---------------+--------------+--------+-------+-------------+
+| RezervasyonID | toplam_tutar | odenen | kalan | OdemeDurumu |
++---------------+--------------+--------+-------+-------------+
+|            12 |         6000 |   6000 |     0 |           1 |
++---------------+--------------+--------+-------+-------------+

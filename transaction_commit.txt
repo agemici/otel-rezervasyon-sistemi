@@ -1,0 +1,22 @@
+SELECT COUNT(*) AS rezervasyon, (SELECT COUNT(*) FROM rezervasyon_hizmetleri) AS hizmet, (SELECT COUNT(*) FROM odemeler) AS odeme FROM rezervasyonlar
++-------------+--------+-------+
+| rezervasyon | hizmet | odeme |
++-------------+--------+-------+
+|          12 |     10 |    10 |
++-------------+--------+-------+
+START TRANSACTION
+Query OK, 0 rows affected
+CALL sp_rezervasyon_olustur(5, 2, '2026-12-27', '2026-12-29', @yeni_id)
+Query OK, 1 row affected
+INSERT INTO rezervasyon_hizmetleri (RezervasyonID, HizmetID) VALUES (@yeni_id, 1)
+Query OK, 1 row affected
+CALL sp_odeme_ekle(@yeni_id, 1000, 'Kart')
+Query OK, 3 rows affected
+COMMIT
+Query OK, 0 rows affected
+SELECT COUNT(*) AS rezervasyon, (SELECT COUNT(*) FROM rezervasyon_hizmetleri) AS hizmet, (SELECT COUNT(*) FROM odemeler) AS odeme FROM rezervasyonlar
++-------------+--------+-------+
+| rezervasyon | hizmet | odeme |
++-------------+--------+-------+
+|          13 |     11 |    11 |
++-------------+--------+-------+

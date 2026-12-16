@@ -1,0 +1,14 @@
+{
+  "name": "otel-rezervasyon-sistemi",
+  "version": "1.0.0",
+  "description": "BLM3001 VTYS Projesi - Otel Rezervasyon Sistemi (Node.js + MySQL/MariaDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "kur": "node kur.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

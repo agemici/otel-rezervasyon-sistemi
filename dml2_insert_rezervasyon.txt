@@ -1,0 +1,9 @@
+INSERT INTO rezervasyonlar (MusteriID, OdaID, GirisTarihi, CikisTarihi, RezervasyonDurum, OdemeDurumu)
+VALUES (7, 4, '2026-12-30', '2027-01-02', 'Aktif', 0)
+Query OK, 1 row affected
+SELECT RezervasyonID, MusteriID, OdaID, GirisTarihi, CikisTarihi, RezervasyonDurum FROM rezervasyonlar WHERE MusteriID = 7
++---------------+-----------+-------+-------------+-------------+------------------+
+| RezervasyonID | MusteriID | OdaID | GirisTarihi | CikisTarihi | RezervasyonDurum |
++---------------+-----------+-------+-------------+-------------+------------------+
+|            11 |         7 |     4 | 2026-12-30  | 2027-01-02  | Aktif            |
++---------------+-----------+-------+-------------+-------------+------------------+

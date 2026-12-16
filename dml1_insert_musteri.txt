@@ -1,0 +1,9 @@
+INSERT INTO musteriler (isim, soyisim, Tc_kimlik, email, telefon_no, ulke, il, ilce, mahalle)
+VALUES ('Elif', 'Sönmez', 90000000007, 'elif@example.com', '00000000007', 'Türkiye', 'Bursa', 'Nilüfer', 'Özlüce')
+Query OK, 1 row affected
+SELECT musteri_id, isim, soyisim, il, kayit_tarihi FROM musteriler WHERE Tc_kimlik = 90000000007
++------------+------+---------+-------+--------------+
+| musteri_id | isim | soyisim | il    | kayit_tarihi |
++------------+------+---------+-------+--------------+
+|          7 | Elif | Sönmez  | Bursa | 2026-12-16   |
++------------+------+---------+-------+--------------+

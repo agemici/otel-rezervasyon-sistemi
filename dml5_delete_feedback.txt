@@ -1,0 +1,21 @@
+SELECT FeedbackID, MusteriID, yorum, puan FROM feedback
++------------+-----------+-----------------------------+------+
+| FeedbackID | MusteriID | yorum                       | puan |
++------------+-----------+-----------------------------+------+
+|          1 |         1 | Karşılama özenliydi.        |    5 |
+|          2 |         1 | İletişim hızlıydı.          |    4 |
+|          3 |         2 | Bilgilendirme yeterliydi.   |    4 |
+|          4 |         6 | Oda temizdi, konum çok iyi. |    5 |
+|          5 |         4 | Kahvaltı çeşitleri az.      |    3 |
++------------+-----------+-----------------------------+------+
+DELETE FROM feedback WHERE FeedbackID = 5
+Query OK, 1 row affected
+SELECT FeedbackID, MusteriID, yorum, puan FROM feedback
++------------+-----------+-----------------------------+------+
+| FeedbackID | MusteriID | yorum                       | puan |
++------------+-----------+-----------------------------+------+
+|          1 |         1 | Karşılama özenliydi.        |    5 |
+|          2 |         1 | İletişim hızlıydı.          |    4 |
+|          3 |         2 | Bilgilendirme yeterliydi.   |    4 |
+|          4 |         6 | Oda temizdi, konum çok iyi. |    5 |
++------------+-----------+-----------------------------+------+

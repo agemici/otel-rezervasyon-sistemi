@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otel Rezervasyon Sistemi</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<section id="girisEkrani" class="giris-kutusu" hidden>
+  <div class="kart">
+    <h1>Otel Rezervasyon Sistemi</h1>
+    <p class="alt">Personel girişi</p>
+    <form id="girisForm">
+      <label>Kullanıcı adı<input id="gKullanici" value="ayse" autocomplete="username" required></label>
+      <label>Şifre<input id="gSifre" type="password" value="otel123" autocomplete="current-password" required></label>
+      <button class="birincil" type="submit">Giriş Yap</button>
+      <p id="girisHata" class="hata"></p>
+    </form>
+    <p class="ipucu">Demo hesaplar: <b>ayse</b> (Resepsiyon) / <b>mert</b> (Yönetici) — şifre: <b>otel123</b></p>
+  </div>
+</section>
+
+<div id="uygulama" hidden>
+  <header class="ust">
+    <div class="marka">🏨 Otel Rezervasyon Sistemi</div>
+    <nav id="menu">
+      <button data-sayfa="panel" class="aktif">Panel</button>
+      <button data-sayfa="rezervasyonlar">Rezervasyonlar</button>
+      <button data-sayfa="yeniRez">Rezervasyon Yap</button>
+      <button data-sayfa="musteriler">Müşteriler</button>
+      <button data-sayfa="geriBildirim">Geri Bildirim</button>
+      <button data-sayfa="sorgular">SQL Sorguları</button>
+    </nav>
+    <div class="kullanici"><span id="kullaniciAdi"></span> <button id="cikis" class="ikincil">Çıkış</button></div>
+  </header>
+
+  <main>
+    <div id="mesaj" class="mesaj" hidden></div>
+
+    <section id="panel" class="sayfa">
+      <h2>Panel</h2>
+      <div id="kartlar" class="kartlar"></div>
+      <h3>Rezervasyon özeti (VIEW: vw_rezervasyon_ozet)</h3>
+      <div id="gorunumTablo"></div>
+    </section>
+
+    <section id="rezervasyonlar" class="sayfa" hidden>
+      <h2>Mevcut Rezervasyonlar</h2>
+      <div id="rezTablo"></div>
+    </section>
+
+    <section id="yeniRez" class="sayfa" hidden>
+      <h2>Rezervasyon Yap</h2>
+      <form id="rezForm" class="form">
+        <label>Müşteri
+          <div class="satir"><select id="rMusteri" required></select>
+          <button type="button" id="musteriEkleAc" class="ikincil" title="Yeni müşteri">+ Yeni</button></div>
+        </label>
+        <label>Oda<select id="rOda" required></select></label>
+        <div class="iki">
+          <label>Giriş tarihi<input type="date" id="rGiris" required></label>
+          <label>Çıkış tarihi<input type="date" id="rCikis" required></label>
+        </div>
+        <fieldset><legend>Ek hizmetler</legend><div id="rHizmetler" class="hizmetler"></div></fieldset>
+        <div id="rToplam" class="toplam"></div>
+        <button class="birincil" type="submit">Rezervasyonu Kaydet</button>
+      </form>
+
+      <div id="musteriModal" class="modal" hidden>
+        <form id="musteriForm" class="form kart">
+          <h3>Yeni Müşteri</h3>
+          <div class="iki">
+            <label>İsim<input name="isim" required></label>
+            <label>Soyisim<input name="soyisim" required></label>
+            <label>TC Kimlik<input name="Tc_kimlik" required pattern="[0-9]{11}" title="11 haneli"></label>
+            <label>E-posta<input name="email" type="email"></label>
+            <label>Telefon<input name="telefon_no"></label>
+            <label>İl<input name="il"></label>
+            <label>İlçe<input name="ilce"></label>
+            <label>Mahalle<input name="mahalle"></label>
+          </div>
+          <div class="satir sag">
+            <button type="button" class="ikincil" id="musteriKapat">Kapat</button>
+            <button class="birincil" type="submit">Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="musteriler" class="sayfa" hidden>
+      <h2>Müşteriler</h2>
+      <div id="musteriTablo"></div>
+    </section>
+
+    <section id="geriBildirim" class="sayfa" hidden>
+      <h2>Geri Bildirim</h2>
+      <form id="fbForm" class="form kart-ince">
+        <label>Müşteri<select id="fMusteri" required></select></label>
+        <label>Yorum<textarea id="fYorum" rows="2" maxlength="255" required></textarea></label>
+        <label>Puan (1-5)<input type="number" id="fPuan" min="1" max="5" value="5" required></label>
+        <button class="birincil" type="submit">Yorum Ekle</button>
+      </form>
+      <h3>Geri Bildirim Listesi</h3>
+      <div id="fbTablo"></div>
+    </section>
+
+    <section id="sorgular" class="sayfa" hidden>
+      <h2>SQL Sorguları (canlı çalışan çıktılar)</h2>
+      <p class="alt">Her sorgu en az 3 tabloyu birleştirir ve GROUP BY / HAVING / toplulaştırma fonksiyonları içerir. Kaynak: <code>sql/03_sorgular.sql</code></p>
+      <div id="sorguListe"></div>
+    </section>
+  </main>
+</div>
+
+<div id="odemeModal" class="modal" hidden>
+  <form id="odemeForm" class="form kart">
+    <h3>Ödeme Yap</h3>
+    <label>Rezervasyon<input id="oRez" readonly></label>
+    <label>Tutar (TL)<input id="oTutar" type="number" min="1" required></label>
+    <label>Yöntem
+      <select id="oYontem"><option>Kart</option><option>Nakit</option><option>Havale / EFT</option></select>
+    </label>
+    <div class="satir sag">
+      <button type="button" class="ikincil" id="odemeKapat">Kapat</button>
+      <button class="birincil" type="submit">Ödemeyi Al</button>
+    </div>
+  </form>
+</div>
+
+<script src="uygulama.js"></script>
+</body>
+</html>

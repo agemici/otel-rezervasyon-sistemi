@@ -1,0 +1,10 @@
+SELECT RezervasyonID, musteri, Oda_numarasi, gece, oda_bedeli, hizmet_toplam, toplam_tutar, odenen, kalan FROM vw_rezervasyon_ozet WHERE kalan > 0 AND RezervasyonDurum = 'Aktif' ORDER BY kalan DESC
++---------------+--------------+--------------+------+------------+---------------+--------------+--------+-------+
+| RezervasyonID | musteri      | Oda_numarasi | gece | oda_bedeli | hizmet_toplam | toplam_tutar | odenen | kalan |
++---------------+--------------+--------------+------+------------+---------------+--------------+--------+-------+
+|             6 | Burak Çelik  |          301 |    2 |       6000 |           900 |         6900 |   2000 |  4900 |
+|            11 | Elif Sönmez  |          103 |    3 |       4200 |             0 |         4200 |      0 |  4200 |
+|             3 | Ece Kaya     |          201 |    3 |       6000 |           900 |         6900 |   3000 |  3900 |
+|             9 | Selin Aydın  |          101 |    2 |       2800 |           600 |         3400 |      0 |  3400 |
+|             2 | Deniz Yılmaz |          102 |    1 |       1400 |           250 |         1650 |    500 |  1150 |
++---------------+--------------+--------------+------+------------+---------------+--------------+--------+-------+

@@ -1,0 +1,17 @@
+SHOW TABLES
++----------------------------+
+| Tables_in_otel_rezervasyon |
++----------------------------+
+| feedback                   |
+| hizmetler                  |
+| kullanicilar               |
+| musteriler                 |
+| odalar                     |
+| odatipi                    |
+| odemeler                   |
+| otel                       |
+| personel                   |
+| rezervasyon_hizmetleri     |
+| rezervasyonlar             |
+| vw_rezervasyon_ozet        |
++----------------------------+

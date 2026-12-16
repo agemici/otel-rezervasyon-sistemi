@@ -1,0 +1,15 @@
+SELECT RezervasyonID, MusteriID, RezervasyonDurum FROM rezervasyonlar WHERE RezervasyonID = 8
++---------------+-----------+------------------+
+| RezervasyonID | MusteriID | RezervasyonDurum |
++---------------+-----------+------------------+
+|             8 |         2 | Aktif            |
++---------------+-----------+------------------+
+UPDATE rezervasyonlar SET RezervasyonDurum = 'İptal' WHERE RezervasyonID = 8
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+SELECT RezervasyonID, MusteriID, RezervasyonDurum FROM rezervasyonlar WHERE RezervasyonID = 8
++---------------+-----------+------------------+
+| RezervasyonID | MusteriID | RezervasyonDurum |
++---------------+-----------+------------------+
+|             8 |         2 | İptal            |
++---------------+-----------+------------------+
